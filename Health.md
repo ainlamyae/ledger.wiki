@@ -1,61 +1,81 @@
 # Health
 
-The Health section tracks body weight, food, exercise, sleep, and macros, and turns them into charts, targets, and an optional AI check-in. Everything here reads from the `Physique` tab of your spreadsheet — one row per day — plus your personal `Nutrition` and `Activity` catalogues.
+Health tracks body mass, food, workouts and sleep, and turns them into a daily status, charts, a plan and optional AI reports. Everything reads the `Physique` tab (one row per day) plus your `Nutrition` and `Activity` catalogues.
 
-## Today at a Glance
+**Address:** `/health/` · **Pages:** Chart, Physique, Nutrition, Activity, Insight, Tune, plus **Today** and **Workouts** shortcut tiles.
 
-Four tiles sitting above everything else: **Calories**, **Protein**, **Fiber**, and **Activity**. Each shows what you've actually logged today against your target, colored green when you're on the right side of it and red when you're not — grey if you haven't logged anything yet. Protein and Fiber show as a range (a healthy band) rather than a single number, since both have a sensible minimum and, for fiber, a practical ceiling too.
+## Hub cards
 
-## Logging your day — Physique
+- **Status** — today's energy budget: body mass (with its rolling average) against your healthy body mass, BMI, measured change per day, intake (TEI), digestion (TEF), activity burn (AEE), sleep deprivation (SD), the BMR chosen in Tune, maintenance (M), net balance (D) and an ETA to your healthy body mass.
+- **Intake Macros** — protein, fiber, fat and carbohydrate against desired bands.
+- **Physical Activity** — minutes and kcal for Cardio, NEAT and Strength.
+- **Sleep** — window and duration against desired sleep.
+- **Progress** — a body-mass bar toward your healthy body mass and a days bar to the forecast arrival date.
 
-**Log** opens a form for today (or any date) where you record your body mass, bedtime and wake time, and free-text lists of what you ate and what you did:
+Rows read green when on the right side of the desired figure, red when not.
 
-- **Consumption** — one food per line, e.g. `200g chicken breast`. As you type, Ledger suggests names from your own ingredient catalogue.
-- **Workout** — one activity per line, e.g. `3 x 15 push ups`.
+## Physique (daily log)
 
-Click **Calculate** and Ledger works out calories, protein, and the rest automatically: known ingredients are priced from your own catalogue, and anything new is looked up (locally matched first, then optionally cross-checked against the USDA database or estimated by AI, if you've enabled those). The same happens on the exercise side, using each movement's calorie cost from your `Activity` catalogue. Nothing is written to your sheet until you click **Save**.
+`/health/physique/` — one row per day.
 
-Logging the same day twice doesn't create a duplicate row — Ledger merges the new entry into the existing one, combining your food and workout lists and recalculating the totals.
+- **📍 Today** opens today's entry (or a new one); **📝 Log** opens a blank day; **🧬 Micronutrients** shows nutrient totals over a range (1d to All) against daily reference amounts.
+- The day form has **Day** (date, body mass, bed, wake), **Consumption** (one food per line, e.g. `200g chicken breast`) and **Workout** (one activity per line, e.g. `3 x 15 push ups`). Both suggest names as you type.
+- **🧮 Calculate** prices every line: known foods from your Nutrition catalogue, new ones through USDA or your AI provider; workouts from the Activity catalogue's MET values. It also merges duplicate lines and sorts them highest-calorie first. Nothing is written until **💾 Save**.
+- `(<lines>)/2` or `(<lines>)*3` scales a group of lines for a shared portion or several servings.
+- **📷 Scan** reads a meal photo and adds the foods it sees to Consumption.
+- A new exercise is priced by AI; 💾 beside it adds it to your Activity catalogue.
+- The form ends with **Consumption Breakdown**, **Workout Breakdown** and **Summary** cards. Summary shows each figure with its Desire, what Remains and a ✅/❌.
+- Saving onto a day already logged **merges** into it rather than duplicating.
+- **Patterns** are dateless templates (a meal you repeat); 📋 Duplicate turns one into today's entry.
+- Select days and use the bulk **🧮 Calculate** to reprice many at once.
+- Saving a body mass closer to your healthy body mass drops confetti; saving a day short of the desired deficit flashes a red warning.
+- Each day's 🧬 view lists that day's nutrients against daily reference amounts.
 
-A **Micronutrients** view, available from each day's row, shows that day's real nutrient totals (vitamins, minerals, and more) pulled from the USDA database, compared against standard daily reference amounts.
+## Nutrition (ingredient catalogue)
 
-## Nutrition catalogue
+`/health/nutrition/` — one row per ingredient, with Protein Source Rotation on top.
 
-Your personal list of ingredients, each with its calories, protein, and — once pulled — a full nutrient panel from the USDA database. New ingredients are added automatically the first time you log them; you can also add, edit, merge duplicates, or organize them into classifications (Dairy, Grain, Poultry, ...) to make your reports easier to read. A **Log** button lets you tick ingredients here and send them straight to today's food log, so you only have to type the amount.
+- Fields: Group, Name, Protein %, Amount (grams first, e.g. `32g (1 scoop)`), Calories, Protein, Fiber, Fat, Carbohydrates, TEF, then micronutrients.
+- A ticked value is **locked** and never overwritten.
+- **🧲 Complete** lists USDA's top matches (generic and branded) with a % match; the one you pick fills the unlocked values, scaled to the Amount.
+- **📷 Scan** reads a Nutrition Facts label photo; **📏 Norm** capitalizes the name and rescales to 100g.
+- New ingredients can be banked straight from Calculate's breakdown.
+- **Log** adds ticked ingredients to today's Consumption; **Update** renames or reprices an ingredient across every past day.
 
-## Activity Plan
+## Activity and Workouts
 
-A checklist-style workout plan — strength exercises grouped by muscle group, plus cardio and general movement (NEAT). Tick off what you did, click **Log**, and it's appended to today's entry without opening a separate form. An illustrated **Guide** shows each exercise's target muscle, sets/reps, and rest time, with an animated demonstration where available. The whole catalogue is editable in-app, so you can add your own exercises or adjust the numbers Ledger uses to estimate their calorie burn.
+`/health/activity/` — the exercise catalogue, with Activity Rotation on top.
 
-## Charts
+- One table: Category, Group, Activity, Muscle Group, Load, Amount and Rest. Add, edit, duplicate or delete rows in the app.
+- **💪 Workouts** (`/health/activity/workouts/`) shows one tile per group (strength days, Cardio, NEAT). Each group page has a card per exercise with its figure, sets × reps and rest.
+- Tap cards to pick them, then **📝** logs them into today's Physique row, priced like Calculate, with Undo.
 
-All of the following live in the **Health Indicator** panel and share one adjustable date range:
+## Chart
 
-- **State Trend & Forecast** — your smoothed weight trend and a projection toward your target weight, with an estimated arrival date.
-- **Body Mass** — a bar per weigh-in, colored by whether it's moving the right direction.
-- **Calorie Balance** — what you ate minus what your body burned that day, scored against your target deficit or surplus.
-- **Physical Activity** — minutes spent per activity type, and calories burned.
-- **Caloric Intake**, **Protein Intake**, **Fiber Intake**, **Fat Intake** — each plotted against a target (a line, or a shaded healthy band).
-- **Sleep** — bedtime-to-wake-time bars, colored by how well they match your target hours.
-- **Protein Source Rotation** — which foods you're actually getting your protein from, against a rotation plan you set, so you're not leaning on the same one or two sources every day.
+`/health/chart/` — every Health chart on one range: **1w, 1m, 3m, 6m, 1y, All**.
 
-Every chart also marks each week with a short dashed segment, so a target you're quietly drifting away from over several days is easy to spot next to the day-by-day detail.
+- **Daily Progress** heatmap of each day's Calorie Balance grade.
+- **Body Mass** (readings, an L_p-day trend and calorie-implied trend), **Calorie Balance**, **Intake** (macros stacked to total intake), **Physical Activity** and **Sleep**.
+- **🔍** shows detail charts: Caloric, Protein, Dietary Fiber, Fat and Carbohydrate Intake, Protein Source Rotation and Activity Rotation.
+- Results use five grades: Beat, Met, Near, Short of and Missed desired.
+- Legend entries switch series on and off; **📤** saves the page as an image.
 
-## The Formula Playground
+## Insight (AI)
 
-Click **Tune** on the Health Indicator heading to open it. This is where your calorie target, activity target, and macro bands actually come from — every input (height, age, sex, current weight, target weight, activity level, desired pace of change) and every formula that turns them into a daily number, laid out so you can see the whole calculation rather than trust a black box. You can solve for whichever piece you don't already know — for example, "given my target weight and desired timeline, what should my calories be?" — and everything updates live as you adjust the numbers. Nothing is saved until you click **Save**.
+`/health/insight/` — seven modes, each its own page: **Plan**, **Wellness**, **Food**, **Micronutrient**, **Activity**, **Protein** and **Pattern**.
 
-If you're curious about the exact math (BMR equations, the weight-loss forecast model, how the protein/fiber/fat bands are derived), the full formula reference lives in the [project README](https://github.com/ainlamyae/ledger#health-formula-reference).
+- Pick a range (1w to All). Choosing a mode shows exactly what would be sent; **🤖 Send to AI** sends it.
+- **Prompt template** shows the full text sent.
+- Micronutrient is built on measured USDA data rather than guesses; Plan checks whether your Tune plan is realistic; Pattern compares periods to see what drives fat loss.
+- A mode not run for 30 days gets a red badge.
 
-## Health Insight (AI)
+## Tune
 
-An opt-in panel with six modes — **Wellness**, **Food**, **Micronutrients**, **Activity**, **Protein Sources**, and **Health Plan** — each of which builds a plain-English report from your logged data. Clicking a mode never sends anything by itself; it only shows you a preview of exactly what would be sent. Click **Send to AI** to actually generate the report.
+`/health/tune/` — your plan's settings and the arithmetic behind every desired figure, in four cards: **Plan Choices**, **Variables**, **Equations** and **Calculations**.
 
-- **Wellness** compares your selected date range to the period before it.
-- **Food** groups everything you ate by classification and summarizes calories, protein, and other macros.
-- **Micronutrients** is the one mode built on real numbers rather than AI guesswork — it totals your actual USDA-sourced nutrient intake and asks the AI to judge whether you're getting enough, against standard daily targets.
-- **Activity** looks at training volume and which muscle groups have been neglected.
-- **Protein Sources** checks how well your actual eating matched your protein rotation plan.
-- **Health Plan** reviews your saved targets from the Formula Playground and tells you whether the plan itself is realistic, given how you're actually logging.
+- **Solve for** calories, healthy body mass, activity or weekly fat loss (kg or %).
+- Choose the BMR basis: Mifflin-St Jeor, Katch-McArdle, calibrated (`BMR_cal`, from your own logged history), adapted (`BMR_adp`) or their average (`BMR_avg`).
+- Choose lean body mass by Boer or U.S. Navy (neck, waist, hip).
+- Edits are live and local until **Save** writes them to Settings; **Update** also recomputes every stored day's BMR.
 
-This feature requires your own Groq API key, set on the `Setting` tab — see **[Privacy & Security](Privacy-and-Security)** for exactly what data each mode sends.
+Formulas: [Health Formula Reference](https://github.com/ainlamyae/ledger/blob/main/docs/health-formulas.md). Feature docs: [features/](https://github.com/ainlamyae/ledger/tree/main/docs/features) (`health-*.md`).

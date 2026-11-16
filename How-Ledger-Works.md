@@ -2,70 +2,93 @@
 
 ## The short version
 
-Ledger is a single web page. There is no server sitting between you and your data — the page running in your browser talks directly to Google's APIs, using your own sign-in, to read and write a spreadsheet that you own. Everything you see — every chart, every total, every filter — is calculated on the fly, in your browser, from that spreadsheet.
+Ledger is a static web page. The page in your browser talks to Google's APIs with your own sign-in and reads and writes a spreadsheet you own. Every chart, total and filter is calculated in your browser from that spreadsheet.
 
 ```mermaid
 flowchart TD
-    subgraph Browser["Your browser"]
-        App["Ledger (HTML / CSS / JavaScript)<br/>hosted on GitHub Pages"]
-        LS[("Local cache<br/>a 5-minute copy of your data,<br/>kept only on this device")]
-        App <--> LS
-    end
-
+    App["Ledger in your browser<br/>(HTML / CSS / JavaScript on GitHub Pages)"]
     GIS["Google Sign-In"]
-    Sheets["Google Sheets"]
-    Drive["Google Drive"]
+    Sheets["Google Sheets API"]
     YourSheet[("Your own spreadsheet")]
+    Picker["Google Picker"]
 
     App -- "1. sign in" --> GIS
-    GIS -- "2. grants access to one file" --> App
-    App -- "3. reads / writes" --> Sheets
-    Sheets --> YourSheet
-    App -. "renames the file, if you rename it in-app" .-> Drive
+    GIS -- "2. access to one file" --> App
+    App -- "pick a spreadsheet" --> Picker
+    App -- "3. read / write" --> Sheets --> YourSheet
 
-    Groq["Groq (AI reports)"]
-    USDA["USDA food database"]
-    Weather["Open-Meteo / BigDataCloud<br/>(weather & location)"]
-
-    App -. "only if you add your own key" .-> Groq
-    App -. "only if you add your own key" .-> USDA
-    App -. "no account needed" .-> Weather
+    App -. "your own key" .-> AI["Groq or OpenRouter (AI)"]
+    App -. "your own key" .-> USDA["USDA FoodData Central"]
+    App -. "your own keys" .-> Stocks["Twelve Data · Alpha Vantage · Finnhub"]
+    App -. "no key" .-> Weather["Open-Meteo · BigDataCloud"]
 ```
 
 ## Signing in
 
-Ledger uses Google's own sign-in flow. The first time, you'll see a normal Google consent screen asking to grant Ledger access — always scoped to **one file**, never your whole Drive. After that, Ledger keeps you signed in silently: it renews its access token in the background roughly every hour, so a tab left open all day keeps working without interrupting whatever you're doing. If you're partway through filling out a form when the token needs renewing, Ledger renews it invisibly before letting the click through, so you never lose unsaved work to an expired sign-in.
+- The app and its pages show before sign-in; a 🔑 button signs you in.
+- The first time, Google's consent screen asks for access to **one file** only.
+- After that, Ledger signs you in silently on each visit and renews access in the background about every hour.
+- Before opening a form or saving, Ledger checks your sign-in is fresh, so a form left open for hours still saves.
+- A failed sign-in shows no banner; the 🔑 button stays available.
 
-## Picking a spreadsheet
+## Choosing a spreadsheet
 
-The first time you sign in, Ledger asks you to either:
+On first sign-in (or after **Switch spreadsheet** in the account menu):
 
-- **Get the Template** — makes you a private copy of the shared starting spreadsheet, with a blank version of every tab Ledger understands, or
-- **Select my Ledger** — lets you pick a spreadsheet you already have, using Google's file picker.
+- **Get the Template** makes a private copy of the template spreadsheet.
+- **Select my Ledger** opens Google's file picker to choose an existing one.
 
-Whichever you choose, Ledger remembers the file's ID on your device and uses it for every future visit — no need to pick it again.
+Ledger remembers the file on this device. The account menu also offers **Rename Ledger file** and **Sign out**.
 
-## Loading the dashboard
+## Loading and saving
 
-When the dashboard opens, Ledger fetches the data it needs for each panel — transactions, accounts, health logs, and so on — in parallel, and renders every table and chart from what comes back. Nothing is computed ahead of time, and nothing lives on a server: the numbers you see are the numbers freshly calculated from your sheet, right then.
+- Each page reads only the tabs it shows; reads are batched into a few requests.
+- **No caching.** Every load and **Refresh data** reads the sheet directly, so a change made in Google Sheets shows on the next load.
+- Every save writes straight to your sheet, then re-reads just the affected data. No page reload.
+- Saving never closes a form; a toast confirms "Saved". Only ❌ (or Back, Esc) closes it.
+- Stock prices are the one thing kept in the browser, so a symbol's history is fetched once and then topped up.
+- **Clear cache** (account menu) reloads fresh copies of the app's files. Sign-in and preferences are kept.
 
-To avoid re-fetching from Google on every click, Ledger keeps a short-lived copy of your data in your browser's local storage for five minutes. Any add, edit, or delete you make writes straight back to your spreadsheet and immediately refreshes just the affected piece of the local copy — so the screen updates instantly without a full page reload. If you edit the spreadsheet directly (outside the app), use the **Refresh** button to see those changes right away, or just wait — the local copy expires on its own after five minutes.
+## Addresses and navigation
 
-## Section pages
+Every section, page, form and row has its own address, so a reload, bookmark or shared link lands on the same view.
 
-Ledger has three areas — **Finance**, **Health**, and **Other** — each of which is also its own address (`/finance/`, `/health/`, `/other/`). That means you can bookmark, refresh, or share a link to just one section and land straight on it, rather than always starting from the combined dashboard.
+| Level | Example breadcrumb | Address |
+|---|---|---|
+| Home | Ledger | `/` |
+| Section | Ledger / Health | `/health/` |
+| Page | Ledger / Health / Physique | `/health/physique/` |
+| View | Ledger / Health / Insight / Plan | `/health/insight/plan/` |
+| Form | Ledger / Health / Physique / Log | `/health/physique/log/` |
+| Row | Ledger / Health / Physique / 2026-10-17 | `/health/physique/2026-10-17/` |
+| Sub-page | … / 2026-10-17 / Micronutrients | `/health/physique/2026-10-17/micronutrients/` |
 
-## The optional AI and nutrition features
+- **Sections:** Health, Finance and Track each have a hub page: summary cards, then one tile per page. Other (Contacts, Settings) opens from the account menu.
+- **Breadcrumb** at the top-left is the page heading; every step but the last links back up.
+- **Forms are pages,** not pop-ups, and take the page's place under their own breadcrumb.
+- **Wide screens (1180px and up):** a sidebar lists every section and page, with Contact, Refresh data, Clear cache, Settings, display switches and your account at its foot. Hide it with its button or Ctrl+. (⌘. on Mac).
+- **Phone and tablet:** a bottom tab bar (Ledger, Health, Finance, Track). On a page, its actions replace the tab bar, ending with ❌.
+- **Badges:** small red pills on tiles and breadcrumbs flag something due, e.g. `Log` (Physique not logged today), `3d` (Work Time), `28d` (Car Service), `31d` (stale transactions or Insight), a met stock alert.
+- **Motion:** moving down a level slides up from the bottom, moving up slides down, and moving between pages on the same level slides sideways.
+- The full tree of every page is in the [Site Map](https://github.com/ainlamyae/ledger/blob/main/docs/site-map.md).
 
-Two features are entirely opt-in and only run if you supply your own API key on the **Setting** tab of your spreadsheet:
+## Optional services
 
-- **Groq** powers the "Send to AI" reports (a plain-English read on your finances, health trends, or workout consistency) and helps parse free-text food logging into structured ingredients.
-- **USDA FoodData Central** looks up real nutrition data for ingredients you log, including a full vitamin/mineral panel.
+| Service | Used for | Needs |
+|---|---|---|
+| Groq or OpenRouter (`AI_PROVIDER`) | Calculate, photo and label Scan, Health and Finance Insight, Market's AI read, pricing new exercises | Your own key |
+| USDA FoodData Central | Ingredient lookups and micronutrient panels | Your own key |
+| Twelve Data, Alpha Vantage, Finnhub | Stock prices, symbol search, news | Your own keys |
+| Open-Meteo, BigDataCloud | Weather widget and city name | No key |
 
-Neither is contacted unless you've added a key and clicked the button that uses it. See **[Privacy & Security](Privacy-and-Security)** for exactly what data each one receives.
+Nothing is sent to an AI provider until you click the button that uses it. See **[Privacy & Security](Privacy-and-Security)**.
 
-Two more services run automatically, with no account or key required: **Open-Meteo** for weather, and **BigDataCloud** for turning your coordinates into a city name. Both only ever see a location, never anything from your spreadsheet.
+## Versioning
+
+- The footer shows the version, e.g. `Ledger v3.38.0`.
+- Versions come from commit messages: `feat:` raises the minor number, `feat!:` the major, anything else the patch.
+- Each commit also updates the [changelog](https://github.com/ainlamyae/ledger/blob/main/docs/changelog.md).
 
 ## Under the hood
 
-If you're browsing the source, the whole front end is plain JavaScript — no framework, no build step, no bundler. Around three dozen files, each responsible for one panel or feature, are loaded as ordinary `<script>` tags and share one global scope. The full file-by-file breakdown lives in the repository's [README](https://github.com/ainlamyae/ledger#frontend-module-map).
+Plain JavaScript, no framework and no build step. Every page uses the same `index.html`; section folders hold small stubs that load it. See [Architecture](https://github.com/ainlamyae/ledger/blob/main/docs/architecture.md), [Project Structure](https://github.com/ainlamyae/ledger/blob/main/docs/project-structure.md), [Caching](https://github.com/ainlamyae/ledger/blob/main/docs/caching.md) and [Versioning](https://github.com/ainlamyae/ledger/blob/main/docs/versioning.md).

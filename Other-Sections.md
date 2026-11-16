@@ -1,44 +1,45 @@
-# Time Tracker & Other Sections
+# Contacts, Settings & Home
 
-## Time Tracker
+Contacts and Settings form the **Other** section (`/other/`). It has no tab or home card of its own: both open from the account menu (or the sidebar's bottom panel on a wide screen).
 
-Log hours worked per company with a start time, end time, and break length — Ledger computes the duration for you and shows a live preview as you type. If you work for more than one company, the form remembers whichever you logged most recently.
+## Contact
 
-The **Work Time** panel combines the log with its own charts: arrival and departure patterns, hours worked per day, and an overtime summary broken down by week, month, and year. A reminder banner appears on a weekday you haven't logged yet, scoped to your current company, with an optional one-a-day desktop notification.
+`/other/contact/` — a searchable, paginated address book: names, phones, emails, address, birthday, links and notes.
 
-## Travel
-
-Log each border crossing — country, port of entry, arrival or departure, date, and time. Ledger pairs each arrival with its matching departure automatically (an open-ended arrival counts as ongoing, up to today) to build:
-
-- **Time Spent by Country** — flag tiles showing cumulative days per country.
-- **Countries Visited** — a world map, shaded by where you've been.
-
-## Applications
-
-Track visa, immigration, or similar multi-step applications as expandable cards, grouped into **Ongoing** and **Closed**. Each card shows the application's status history in order, so you can see how it's progressed over time.
-
-## Contacts
-
-A searchable, paginated address book: names, phone numbers, emails, physical address, birthday, and free-form notes. Supports bulk export to a CSV formatted for Google Contacts or Outlook, bulk delete, and merging duplicate entries.
+- **➕ Add**, edit or delete contacts; select several to merge duplicates or delete.
+- Export selected contacts as CSV for Google/phone (📱) or Outlook (📧).
 
 ## Settings
 
-A simple key/value table for anything Ledger needs to know about you — your height, target body mass, tax rate, API keys for the optional AI/nutrition features, and display preferences like a default city for the weather widget. Changes here take effect immediately, without reloading the page. See **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)** for a list of the most useful settings.
+`/other/settings/` — the `Setting` tab as a Note / Key / Value table.
 
-## Dashboard widgets
+- Tabs, each with its own address: **AI & Keys** (default), **AI Responses**, **Health**, **Display** and **All**.
+- **➕ Add** a key, or open a row to edit it (`/other/settings/<key>/`). Every key gets a default note explaining it.
+- Keys ending `_API_KEY`, `_TOKEN` or `_SECRET` are masked, with a per-row reveal.
+- **AI provider:** `AI_PROVIDER` is `groq` (default) or `openrouter`, each with its own key and a models setting (`GROQ_MODELS` / `OPENROUTER_MODELS`) naming a text and a vision model.
+- **Export Transactions** and **Export Physique** download every row as CSV.
+- Changes apply without a reload. A missing key falls back to its default.
 
-Four small "at a glance" cards sit above the main dashboard, hidden by default (click the Ledger logo to reveal them) since they do a bit of work — a ticking clock and a couple of network requests — that most visits don't need:
+Common keys are listed in **[FAQ & Troubleshooting](FAQ-and-Troubleshooting#useful-settings)**.
 
-- **Time** — your local time, plus a second clock you can point at any city.
-- **Date** — today's date in the Gregorian, Persian (Shamsi), and Islamic (Ghamari) calendars, side by side.
-- **Prayer times** — computed locally for your location.
-- **Weather** — current conditions and a 3-day forecast, based on your location (browser geolocation, a manually-set city, or a fallback) via free, key-less weather services.
+## Home page
 
-## Look, feel, and accessibility
+`/` — an overview of every section: each section's summary cards (Health's Status and Progress, Finance's Net Worth, Cash Flow and Cumulative Net Worth; shown with the Bulbs switch) followed by its page tiles, with the same badges as the hubs.
 
-A few conveniences that apply across the whole app:
+**Widgets** (home page only, shown with the Widgets switch, work before sign-in):
 
-- **Dark mode** — a floating toggle, remembered between visits.
-- **Privacy mode** — a floating toggle that visually masks dollar amounts, health figures, and contact details, useful when sharing your screen. It only changes what's displayed, never what's stored.
-- **Keyboard shortcuts** — `/` to search, `n` to add a transaction, `Esc` to close a dialog, `?` for help.
-- **Responsive layout** — works the same on a phone or a wide monitor, with panels you can collapse to focus on what you're looking at.
+- **Time** — local time plus a second clock for any city.
+- **Date** — Gregorian, Shamsi and Ghamari dates side by side.
+- **Azan** — prayer times computed in the browser for your location.
+- **Weather** — current conditions, sunrise and sunset, and a 3-day forecast.
+
+Location comes from a city you pick, your browser's location, or `WIDGET_DEFAULT_CITY`.
+
+## App-wide controls
+
+- **Switches** (sidebar or account menu): **Dark mode**, **Amounts** (off is privacy mode: masks amounts, health figures, contact details and setting values on screen), **Widgets** (the home page's Time, Date, Azan and Weather row) and **Bulbs** (the home page's summary cards). Widgets and Bulbs start off.
+- **Account menu:** Contact, Settings, Refresh data, Clear cache, Rename Ledger file, Switch spreadsheet, Enable notifications, Sign out. The last-update time is shown there too.
+- **Keyboard shortcuts:** `/` filter transactions by payee, `n` log a transaction, `Esc` close, `?` help.
+- **Responsive:** the same app on phone, tablet and desktop; printing drops navigation and buttons.
+
+More: [other.md](https://github.com/ainlamyae/ledger/blob/main/docs/features/other.md), [home.md](https://github.com/ainlamyae/ledger/blob/main/docs/features/home.md), [layout.md](https://github.com/ainlamyae/ledger/blob/main/docs/features/layout.md), [navigation.md](https://github.com/ainlamyae/ledger/blob/main/docs/features/navigation.md).

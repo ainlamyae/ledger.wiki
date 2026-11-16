@@ -5,14 +5,15 @@
 - [How Ledger Works](How-Ledger-Works)
 - [Your Spreadsheet](Data-Model)
 
-**Features**
-- [Finance](Finance)
+**Sections**
 - [Health](Health)
-- [Time Tracker & Other Sections](Other-Sections)
+- [Finance](Finance)
+- [Track](Track)
+- [Contacts, Settings & Home](Other-Sections)
 
 **Reference**
 - [Privacy & Security](Privacy-and-Security)
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting)
 
 ---
-[Repository](https://github.com/ainlamyae/ledger)
+[Repository](https://github.com/ainlamyae/ledger) · [Docs](https://github.com/ainlamyae/ledger/tree/main/docs)

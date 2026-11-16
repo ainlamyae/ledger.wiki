@@ -1,39 +1,40 @@
 # Ledger
 
-Ledger is a personal life dashboard: finances, health, time tracking, travel, applications, and contacts, all in one page. It's private by design — there's no server and no third-party database. Your data lives in a Google Sheet that only you own, and the app running in your browser reads and writes to that sheet directly.
+Ledger is a private personal dashboard for health, finances, time tracking, LeetCode practice, travel, applications and contacts. There is no server and no third-party database: your data lives in a Google Sheet you own, and the app in your browser reads and writes it directly.
 
 ```mermaid
 flowchart LR
-    You(["You, signed in with Google"]) --> Ledger["Ledger — a static web page"]
+    You(["You, signed in with Google"]) --> Ledger["Ledger, a static web page"]
     Ledger <--> Sheet[("Your own Google Sheet")]
-    Ledger -. optional .-> AI["Groq / USDA<br/>(only if you add your own API keys)"]
+    Ledger -. optional, your own keys .-> APIs["AI provider · USDA · stock data"]
 ```
 
 ## Why it works this way
 
-- **No backend.** Ledger is a static site — plain HTML, CSS and JavaScript — that talks straight to Google's APIs from your browser. There's nothing in the middle to be breached, and nothing to host or maintain.
-- **You own the data.** Everything is stored in a Google Sheet cloned from a public template. Nobody but you can see it.
-- **Narrow permissions.** Ledger only ever gets access to the one file you explicitly pick, never your whole Drive.
-- **Free to run.** It's hosted on GitHub Pages and uses free tiers of Google's APIs, so there's no subscription and no hidden cost.
+- **No backend.** A static site on GitHub Pages that talks to Google's APIs from your browser. Nothing in the middle to host or breach.
+- **You own the data.** Everything is stored in your own copy of a template spreadsheet.
+- **Narrow permission.** Ledger only gets access to the one file you create or pick, never your whole Drive.
+- **Free to run.** GitHub Pages plus free tiers of Google's APIs. Optional features use free keys you add yourself.
 
 ## What's inside
 
-| Area | What you can track |
+| Section | What it covers |
 |---|---|
-| **Finance** | Transactions, accounts and net worth, spending breakdowns, an AI-generated financial snapshot |
-| **Health** | Body weight, calories, macros (protein, fiber, fat), sleep, workouts, and an AI-generated health check-in |
-| **Time Tracker** | Hours worked per company, arrival/departure patterns, overtime |
-| **Other** | Travel history, visa/immigration applications, contacts |
+| **[Health](Health)** | Daily Physique log (body mass, food, workouts, sleep), Nutrition and Activity catalogues, Workouts, Chart, Insight, Tune, Micronutrients |
+| **[Finance](Finance)** | Transactions, Accounts, Portfolio, Watch List, Market, Chart and Insight |
+| **[Track](Track)** | LeetCode (NeetCode 250), Work Time, Car Service, Travel, Applications |
+| **[Other](Other-Sections)** | Contacts and Settings, plus the home page and app-wide controls |
 
-## Get started
+## Start here
 
-- New to Ledger and want to run your own copy? Start with **[Getting Started](Getting-Started)**.
-- Curious how it works under the hood? See **[How Ledger Works](How-Ledger-Works)**.
-- Want a tour of what each section does? See **[Finance](Finance)**, **[Health](Health)**, and **[Other Sections](Other-Sections)**.
-- Wondering what happens to your data? See **[Privacy & Security](Privacy-and-Security)**.
-- Setting up your spreadsheet? See **[Your Spreadsheet (Data Model)](Data-Model)**.
-- Something not working? See **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)**.
+- Run your own copy: **[Getting Started](Getting-Started)**
+- How it works, sign-in and navigation: **[How Ledger Works](How-Ledger-Works)**
+- The spreadsheet's tabs and columns: **[Your Spreadsheet](Data-Model)**
+- What happens to your data: **[Privacy & Security](Privacy-and-Security)**
+- Something not working: **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)**
+
+In-depth documentation lives in the [repository's docs](https://github.com/ainlamyae/ledger/tree/main/docs).
 
 ## License
 
-All rights reserved — see the [LICENSE](https://github.com/ainlamyae/ledger/blob/main/LICENSE) file in the main repository. No permission is granted to copy, modify, or redistribute this project without the copyright holder's prior written consent.
+All rights reserved. See [LICENSE](https://github.com/ainlamyae/ledger/blob/main/LICENSE). No permission is granted to copy, modify or redistribute this project without the copyright holder's prior written consent.

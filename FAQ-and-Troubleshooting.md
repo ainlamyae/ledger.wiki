@@ -2,55 +2,71 @@
 
 ## General
 
-**Do I need to know how to code to use Ledger?**
-No, if you've simply been given a link to an already-deployed Ledger. Sign in, pick or create your spreadsheet, and go. You only need the technical setup in **[Getting Started](Getting-Started)** if you're deploying your own copy from scratch.
+**Do I need to code to use Ledger?**
+No, if you were given a link to a deployed Ledger: sign in, create or pick your spreadsheet, and go. Setup is only for deploying your own copy ([Getting Started](Getting-Started)).
 
 **Is my data safe?**
-Yes — it lives in a Google Sheet only you have access to, with no separate database or server involved. See **[Privacy & Security](Privacy-and-Security)** for the full picture.
+It lives in your own Google Sheet, with no separate server or database. See [Privacy & Security](Privacy-and-Security).
 
-**Can more than one person use the same deployment?**
-Yes. Each person signs in with their own Google account and either clones their own copy of the template or points Ledger at their own spreadsheet. Everyone's data stays completely separate — Ledger never mixes or shares data between users.
+**Can several people use one deployment?**
+Yes. Each person signs in with their own Google account and uses their own spreadsheet. Data is never shared between users.
 
-**Why Google Sheets instead of a real database?**
-It means there's no backend to build, host, secure, or pay for, and your data is something you can open, edit, and export yourself at any time, using a tool you probably already know.
+**Can I edit the spreadsheet directly?**
+Yes. Avoid typing over the formula cells in `Statement` and `Breakdown`. See [Your Spreadsheet](Data-Model).
 
-**Can I edit my spreadsheet directly instead of using the app?**
-Yes, for almost everything. The two exceptions are the `Statement` and `Breakdown` tabs, which are driven by spreadsheet formulas Ledger relies on — avoid overwriting their calculated cells with typed numbers. See **[Your Spreadsheet](Data-Model)**.
+**Can I link to a specific page?**
+Yes. Every page, form and row has its own address, e.g. `/health/physique/log/` or `/finance/watchlist/`. See [How Ledger Works](How-Ledger-Works#addresses-and-navigation).
+
+**Where are Contacts and Settings?**
+In the account menu (your picture), or the sidebar's bottom panel on a wide screen.
 
 ## Troubleshooting
 
-**I don't see my recent changes.**
-Ledger keeps a short-lived (5-minute) local copy of your data to avoid re-fetching from Google on every click. If you edited the spreadsheet directly, click **Refresh** to see the change immediately, or just wait a few minutes.
+**I don't see a change I made in Google Sheets.**
+Click **Refresh data** in the account menu, or reload. Ledger doesn't cache sheet data.
 
-**Something looks broken or stuck after a bigger change (e.g. I edited a column layout).**
-Use the **Clear Cache** option — it purges everything Ledger has stored locally and reloads from scratch.
+**The app looks out of date or broken after an update.**
+Use **Clear cache** in the account menu. It reloads fresh copies of the app's files and keeps your sign-in.
 
-**I got signed out unexpectedly.**
-Google sign-in tokens last about an hour. Ledger renews yours automatically in the background, including right before a save if it's about to expire — but if a device has been asleep for a long time, or you're on a very old cached tab, you may need to sign in again.
+**I got signed out.**
+Ledger renews sign-in in the background, but after a long sleep or a revoked permission you may need the 🔑 button again.
 
-**Sign-in isn't working on my deployment.**
-Double-check that the address you're visiting is listed as an authorized JavaScript origin on your Google Cloud OAuth client (see **[Getting Started](Getting-Started)**). A mismatch here is the most common cause.
+**Sign-in fails on my own deployment.**
+Check that the site's address is an authorized JavaScript origin on your OAuth client.
 
-**A chart or panel looks empty.**
-Most Health charts need a `Physique` tab with at least a few days logged, and some (like the weight forecast) need your height, age, and sex filled in under Settings. Finance charts need at least one transaction and a properly-configured `Account` tab.
+**A row address shows "File not found" locally.**
+Serve with `python scripts/serve.py 8000`, not plain `python -m http.server`.
 
-## Useful Settings
+**A chart or card is empty.**
+Health needs a `Physique` tab with a few days logged, and your height, birth date and sex in Settings. Finance needs transactions and an `Account` tab.
 
-These go on the `Setting` tab as Key/Value pairs. All are optional — Ledger falls back to sensible defaults when a key is missing.
+**Watch List or Market says "Add a … setting".**
+Add the free stock-data keys: see [Stock Data Setup](https://github.com/ainlamyae/ledger/blob/main/docs/stock-data-setup.md).
 
-| Key | What it controls |
+**"Quota exceeded".**
+Google allows 60 read requests a minute; Ledger retries automatically. Stock services have their own daily limits (Alpha Vantage allows 25 calls a day).
+
+## Useful settings
+
+Keys on the Settings page (`Setting` tab). All optional; missing keys use defaults.
+
+| Key | Controls |
 |---|---|
-| `TAX_RATE_PCT` | The rate the Transaction form's Tax button applies (default 13%) |
-| `GROQ_API_KEY` | Enables the AI-generated Insight reports |
-| `USDA_FDC_API_KEY` | Enables real nutrition lookups and micronutrient panels |
-| `HEIGHT_CM`, `BIRTH_DATE`, `SEX` | Your profile — needed for BMR, calorie targets, and the weight forecast |
-| `BODY_MASS_TARGET_KG` | Your target weight |
-| `WEEKLY_FAT_LOSS_KG` | Your target pace of change per week |
-| `ACTIVITY_TARGET_MIN` | Your daily activity time target |
-| `WIDGET_DEFAULT_CITY` | A fallback city for the weather widget if location isn't available |
+| `HEIGHT_CM`, `BIRTH_DATE`, `SEX` | Your profile, for BMR and the plan |
+| `BODY_MASS_HEALTHY_KG` | Your healthy body mass |
+| `WEEKLY_FAT_LOSS_KG` | Desired change per week |
+| `ACTIVITY_DESIRED_MIN` | Desired daily activity |
+| `SLEEP_DESIRED_HOURS` | Desired sleep |
+| `TAX_RATE_PCT` | The Transaction form's Tax rate (default 13) |
+| `AI_PROVIDER` | `groq` (default) or `openrouter` |
+| `GROQ_API_KEY` / `OPENROUTER_API_KEY` | AI features |
+| `GROQ_MODELS` / `OPENROUTER_MODELS` | The provider's text and vision models (JSON) |
+| `USDA_FDC_API_KEY` | Nutrition lookups and micronutrients |
+| `TWELVE_DATA_API_KEY`, `ALPHA_VANTAGE_API_KEY`, `FINNHUB_API_KEY` | Stock prices and news |
+| `WIDGET_DEFAULT_CITY` | Fallback city for the weather widget |
 
-For the full list — including the formula tuning options in the Health Formula Playground — open **Tune** on the Health Indicator panel, or see the [Configuration Reference](https://github.com/ainlamyae/ledger#configuration-reference) in the project README.
+Most Health plan values are easier to set on the **Tune** page. Full list: [Configuration Reference](https://github.com/ainlamyae/ledger/blob/main/docs/configuration.md).
 
 ## Still stuck?
 
-Open an issue on the [GitHub repository](https://github.com/ainlamyae/ledger/issues) with what you were doing, what you expected, and what happened instead.
+Open an issue on the [GitHub repository](https://github.com/ainlamyae/ledger/issues) with what you did, what you expected and what happened.
